@@ -1,0 +1,12 @@
+python-dotenv
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+pypdf
+openpyxl
+rank-bm25
+sqlite-vec
+anthropic
+streamlit
+requests
+numpy

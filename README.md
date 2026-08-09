@@ -59,6 +59,22 @@ Any directory literally named `999_Private`, at any depth under `G:\My
 Drive`, is skipped during ingestion — it's never read, chunked, embedded, or
 indexed. Check the ingestion log output to confirm exclusions.
 
+## Testing
+
+The test suite covers chunking, file walking/exclusion, text extraction,
+embedding calls, the sqlite-vec/BM25 index, hybrid search fusion, Claude
+rerank/generation (mocked), and the incremental ingestion pipeline. External
+services (Ollama, Anthropic, Google APIs) are mocked; sqlite-vec and BM25 run
+for real against a temporary on-disk index.
+
+```
+pip install -r requirements-dev.txt
+pytest
+```
+
+CI runs the same suite on every push and pull request via
+`.github/workflows/tests.yml`.
+
 ## Project layout
 
 - `src/ingest/` — walks Drive, extracts/export text, chunks, embeds, indexes
